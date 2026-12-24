@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Chat - Raum {{ code }}</title>
+</head>
+<body>
+    <h1>Chat-Raum</h1>
+
+    <!-- Raum-Code anzeigen (zum Teilen mit dem Freund) -->
+    <p>Dein Raum-Code: <strong>{{ code }}</strong></p>
+
+    <!-- Hier erscheinen die Nachrichten -->
+    <ul id="nachrichten"></ul>
+
+    <!-- Eingabefeld + Senden-Button -->
+    <input id="eingabe" placeholder="Nachricht schreiben...">
+    <button onclick="senden()">Senden</button>
+
+    <!-- Socket.IO Bibliothek laden -->
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+
+    <script>
+        const raumCode = "{{ code }}";
+        const socket = io();
+        socket.emit("join_room",{room:raumCode})
+        
+    
+        function senden() {
+            const feld = document.getElementById("eingabe");
+            socket.emit("nachricht", { text: feld.value, room: raumCode
+             }); 
+            feld.value = "";  
+        }
+        socket.on("nachricht", function(data) {
+            const li = document.createElement("li");
+            li.textContent = data.text;
+            document.getElementById("nachrichten").appendChild(li);  // 📥 rein
+        });
+        // ====== HIER schreibst DU den Socket-Teil ======
+        // 1. Mit dem Server verbinden
+        // 2. Dem Raum "raumCode" beitreten
+        // 3. senden()-Funktion fürs Senden
+        // 4. Empfangene Nachrichten in #nachrichten einfügen
+        // ===============================================
+
+    </script>
+</body>
+</html>
