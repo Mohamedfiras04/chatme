@@ -1,0 +1,9 @@
+# Keys & secrets — NEVER commit these
+*.pem
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
