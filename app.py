@@ -6,8 +6,8 @@ from flask import Flask, render_template ,redirect, url_for
 app = Flask(__name__)
 socketio = SocketIO(app)
 URL="https://chat.kiconnect.nrw/api/v1/chat/completions"
-def translate(text, target_Language):
-    prompt=f"Übersetze ins {target_Language}. Gib NUR die Übersetzung zurück:\n\n{text}"
+def translate(text, source_Language, target_Language):
+    prompt=f"Übersetze aus {source_Language} ins {target_Language}. Gib NUR die Übersetzung zurück: \n\n{text}"
     try:
         response = requests.post(
             URL,
@@ -36,15 +36,17 @@ def room(code):
 @socketio.on("nachricht")    
 def handle_nachricht(data):
     text= data["text"]
-    translated_text=translate(text,data["Language"])
    
-    data["text"]=translated_text
-    emit("nachricht",data,room=data["room"],brodcast=True )
+    emit("nachricht",data,room=data["room"],include_self=False)
 @socketio.on("join_room")
 def handle_join_room(data):
     room=data["room"]
     join_room(room)
-
+@socketio.on("ubersetze")
+def handle_ubersetze(data):
+    text = data["text"]
+    translated_text = translate(text, data["sprache"], data["zielSprache"])
+    emit("nachricht", {"text": translated_text, "sprache": data["zielSprache"], "name": data["name"]})
 
 
 
@@ -52,4 +54,4 @@ def handle_join_room(data):
 
 
 if __name__ == "__main__":
-    socketio.run(app, debug=True, port=5000, allow_unsafe_werkzeug=True)
+    socketio.run(app, host="0.0.0.0", debug=True, port=5000, allow_unsafe_werkzeug=True)

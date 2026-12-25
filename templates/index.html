@@ -2,31 +2,47 @@
 <html lang="de">
 <head>
     <meta charset="UTF-8">
-    <title>Chat - Start</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uebersetzungs-Chat</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+        body { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 20px; }
+        .card { background: white; border-radius: 20px; padding: 36px; width: 100%; max-width: 380px; box-shadow: 0 10px 40px rgba(0,0,0,0.2); }
+        h1 { text-align: center; color: #4a4a8a; margin-bottom: 24px; font-size: 24px; }
+        label { display: block; font-size: 13px; color: #666; font-weight: 600; margin-bottom: 6px; }
+        input { width: 100%; padding: 14px 16px; border: 2px solid #e0e0f0; border-radius: 12px; font-size: 15px; outline: none; margin-bottom: 16px; }
+        input:focus { border-color: #667eea; }
+        button { width: 100%; padding: 14px; background: linear-gradient(135deg, #667eea, #764ba2); color: white; border: none; border-radius: 12px; font-size: 15px; font-weight: 600; cursor: pointer; transition: transform 0.1s; }
+        button:hover { transform: scale(1.02); }
+        .divider { text-align: center; color: #aaa; margin: 20px 0; font-size: 13px; }
+    </style>
 </head>
 <body>
-    <h1>Willkommen beim Chat</h1>
+    <div class="card">
+        <h1>💬 Uebersetzungs-Chat</h1>
 
-    <!-- Option 1: Neuen Raum erstellen -->
-    <h2>Neuen Raum erstellen</h2>
-    <a href="/create"><button>Raum erstellen</button></a>
+        <label for="name">Dein Name</label>
+        <input id="name" placeholder="z.B. Firas">
 
-    <!-- Option 2: Einem Raum beitreten -->
-    <h2>Einem Raum beitreten</h2>
-    <input id="code" placeholder="Raum-Code eingeben...">
-    <button onclick="beitreten()">Beitreten</button>
+        <button onclick="erstellen()">Neuen Raum erstellen</button>
+
+        <div class="divider">- oder -</div>
+
+        <label for="code">Raum-Code</label>
+        <input id="code" placeholder="Code eingeben...">
+        <button onclick="beitreten()">Beitreten</button>
+    </div>
 
     <script>
-        // ====== HIER schreibst DU die beitreten()-Funktion ======
-   function beitreten(){
-        const code = document.getElementById("code").value;
-        window.location.href = "/room/" + code;
-    }
-        
-        // 1. Code aus dem Feld #code holen
-        // 2. zur Adresse "/room/" + code springen (window.location.href)
-        // ========================================================
-
+        function erstellen() {
+            localStorage.setItem("name", document.getElementById("name").value);
+            window.location.href = "/create";
+        }
+        function beitreten() {
+            localStorage.setItem("name", document.getElementById("name").value);
+            const code = document.getElementById("code").value;
+            window.location.href = "/room/" + code;
+        }
     </script>
 </body>
 </html>
