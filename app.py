@@ -36,8 +36,8 @@ def room(code):
 @socketio.on("nachricht")    
 def handle_nachricht(data):
     text= data["text"]
-    translated_text=translate(text,"arabe")
-    print("mecha ya3ml translation")
+    translated_text=translate(text,data["Language"])
+   
     data["text"]=translated_text
     emit("nachricht",data,room=data["room"],brodcast=True )
 @socketio.on("join_room")
