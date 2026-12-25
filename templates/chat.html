@@ -1,95 +1,90 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chat - Raum {{ code }}</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
-        body { height: 100vh; display: flex; flex-direction: column; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
-        header { background: rgba(255,255,255,0.95); padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 2px 10px rgba(0,0,0,0.1); flex-wrap: wrap; gap: 12px; }
-        .room-info { display: flex; flex-direction: column; }
-        .room-info .label { font-size: 12px; color: #999; }
-        .room-info .code { font-size: 18px; font-weight: 700; color: #4a4a8a; letter-spacing: 1px; }
-        .lang-group { display: flex; flex-direction: column; gap: 4px; }
-        .lang-group label { font-size: 12px; color: #666; font-weight: 600; }
-        select { padding: 8px 12px; border: 2px solid #e0e0f0; border-radius: 10px; font-size: 14px; background: white; cursor: pointer; outline: none; }
-        select:focus { border-color: #667eea; }
-        #nachrichten { flex: 1; overflow-y: auto; padding: 20px; list-style: none; display: flex; flex-direction: column; gap: 10px; }
-        #nachrichten li { background: white; padding: 12px 16px; border-radius: 16px; max-width: 70%; box-shadow: 0 2px 8px rgba(0,0,0,0.08); word-wrap: break-word; align-self: flex-start; animation: pop 0.2s ease; }
-        #nachrichten li.mine { align-self: flex-end; background: #667eea; color: white; }
-        .msg-name { display: block; font-size: 11px; opacity: 0.7; margin-bottom: 3px; }
-        @keyframes pop { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-        .input-bar { display: flex; gap: 10px; padding: 16px 20px; background: rgba(255,255,255,0.95); box-shadow: 0 -2px 10px rgba(0,0,0,0.1); }
-        #eingabe { flex: 1; padding: 14px 18px; border: 2px solid #e0e0f0; border-radius: 25px; font-size: 15px; outline: none; }
-        #eingabe:focus { border-color: #667eea; }
-        button { padding: 14px 28px; background: linear-gradient(135deg, #667eea, #764ba2); color: white; border: none; border-radius: 25px; font-size: 15px; font-weight: 600; cursor: pointer; transition: transform 0.1s; }
-        button:hover { transform: scale(1.05); }
-        button:active { transform: scale(0.97); }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Polyglot - Room {{ code }}</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif;}
+body{height:100vh;display:flex;flex-direction:column;background:linear-gradient(135deg,#1e1b4b 0%,#312e81 55%,#4c1d95 100%);}
+header{background:rgba(255,255,255,0.08);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,0.12);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+.brand{display:flex;flex-direction:column;}
+.brand .name{font-size:20px;font-weight:800;color:white;letter-spacing:-0.5px;}
+.brand .name span{background:linear-gradient(90deg,#ffd86f,#fc6076);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+.brand .code{font-size:12px;color:rgba(255,255,255,0.6);}
+.brand .credit{font-size:10px;color:rgba(255,255,255,0.4);margin-top:2px;}
+.lang-group{display:flex;flex-direction:column;gap:4px;}
+.lang-group label{font-size:11px;color:rgba(255,255,255,0.7);font-weight:600;}
+select{padding:8px 12px;border:1px solid rgba(255,255,255,0.25);border-radius:10px;font-size:14px;background:rgba(255,255,255,0.95);cursor:pointer;outline:none;}
+#nachrichten{flex:1;overflow-y:auto;padding:20px;list-style:none;display:flex;flex-direction:column;gap:10px;}
+#nachrichten li{background:rgba(255,255,255,0.92);color:#1e1b4b;padding:11px 15px;border-radius:16px;max-width:72%;box-shadow:0 2px 10px rgba(0,0,0,0.2);word-wrap:break-word;align-self:flex-start;animation:pop 0.2s ease;}
+#nachrichten li.mine{align-self:flex-end;background:linear-gradient(135deg,#fc6076,#ff9a44);color:white;}
+.msg-name{display:block;font-size:11px;opacity:0.65;margin-bottom:3px;font-weight:600;}
+@keyframes pop{from{transform:scale(0.9);opacity:0;}to{transform:scale(1);opacity:1;}}
+.input-bar{display:flex;gap:10px;padding:16px 20px;background:rgba(255,255,255,0.08);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid rgba(255,255,255,0.12);}
+#eingabe{flex:1;padding:14px 18px;border:none;border-radius:25px;font-size:15px;outline:none;background:rgba(255,255,255,0.95);}
+button{padding:14px 28px;background:linear-gradient(90deg,#fc6076,#ff9a44);color:white;border:none;border-radius:25px;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 6px 16px rgba(252,96,118,0.4);transition:transform .1s;}
+button:hover{transform:scale(1.04);}
+button:active{transform:scale(0.97);}
+</style>
 </head>
 <body>
-    <header>
-        <div class="room-info">
-            <span class="label">Raum-Code</span>
-            <span class="code">{{ code }}</span>
-        </div>
-        <div class="lang-group">
-            <label for="sprache">🌍 Meine Sprache</label>
-            <select id="sprache">
-                <option value="Deutsch">Deutsch</option>
-                <option value="Arabisch">العربية</option>
-                <option value="Englisch">English</option>
-                <option value="Franzoesisch">Francais</option>
-                <option value="Spanisch">Espanol</option>
-                <option value="Tuerkisch">Turkce</option>
-                <option value="Russisch">Русский</option>
-                <option value="Chinesisch">中文</option>
-                <option value="Japanisch">日本語</option>
-                <option value="Hindi">हिंदी</option>
-                <option value="tuneisiche dialect">dialect tuneisich</option>
+<header>
+  <div class="brand">
+    <div class="name">Poly<span>glot</span></div>
+    <div class="code">Room: {{ code }}</div>
+    <div class="credit">Generated by Mohamed Firas Charfeddine · M.F.C</div>
+  </div>
+  <div class="lang-group">
+    <label for="sprache">🌍 My language</label>
+    <select id="sprache">
+      <option value="Deutsch">Deutsch</option>
+      <option value="Arabisch">العربية</option>
+      <option value="Englisch">English</option>
+      <option value="Franzoesisch">Francais</option>
+      <option value="Spanisch">Espanol</option>
+      <option value="Tuerkisch">Turkce</option>
+    </select>
+  </div>
+</header>
 
-            </select>
-        </div>
-    </header>
+<ul id="nachrichten"></ul>
 
-    <ul id="nachrichten"></ul>
+<div class="input-bar">
+  <input id="eingabe" placeholder="Type a message...">
+  <button onclick="senden()">Send</button>
+</div>
 
-    <div class="input-bar">
-        <input id="eingabe" placeholder="Nachricht schreiben...">
-        <button onclick="senden()">Senden</button>
-    </div>
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+<script>
+    const raumCode = "{{ code }}";
+    const socket = io();
+    const eingabe = document.getElementById("eingabe");
+    const sprache = document.getElementById("sprache");
+    const meinName = localStorage.getItem("name") || "Anonymous";
 
-    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+    socket.emit("join_room", {room: raumCode, name: meinName});
 
-    <script>
-        const raumCode = "{{ code }}";
-        const socket = io();
-        const eingabe = document.getElementById("eingabe");
-        const sprache = document.getElementById("sprache");
-        const meinName = localStorage.getItem("name") || "Anonym";
+    function senden() {
+        const text = eingabe.value;
+        const li = document.createElement("li");
+        li.className = "mine";
+        li.innerHTML = `<span class="msg-name">${meinName}</span>` + text;
+        document.getElementById("nachrichten").appendChild(li);
+        eingabe.value = "";
+        socket.emit("nachricht", {room: raumCode, text: text, sprache: sprache.value, name: meinName});
+    }
 
-        socket.emit("join_room", {room: raumCode});
-
-        function senden(){
-            const text = eingabe.value;
+    socket.on("nachricht", function(data) {
+        if (data.sprache === sprache.value) {
             const li = document.createElement("li");
-            li.className = "mine";
-            li.innerHTML = `<span class="msg-name">${meinName}</span>` + text;
+            if (data.name === meinName) { li.className = "mine"; }
+            li.innerHTML = `<span class="msg-name">${data.name}</span>` + data.text;
             document.getElementById("nachrichten").appendChild(li);
-            eingabe.value = "";
-            socket.emit("nachricht", {room: raumCode, text: text, sprache: sprache.value, name: meinName});
+        } else {
+            socket.emit("ubersetze", {room: raumCode, text: data.text, sprache: data.sprache, zielSprache: sprache.value, name: data.name});
         }
-
-        socket.on("nachricht", function(data){
-            if(data.sprache === sprache.value){
-                const li = document.createElement("li");
-                li.innerHTML = `<span class="msg-name">${data.name}</span>` + data.text;
-                document.getElementById("nachrichten").appendChild(li);
-            } else {
-                socket.emit("ubersetze", {room: raumCode, text: data.text, sprache: data.sprache, zielSprache: sprache.value, name: data.name});
-            }
-        });
-    </script>
+    });
+</script>
 </body>
 </html>
