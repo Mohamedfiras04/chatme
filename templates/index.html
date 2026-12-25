@@ -2,38 +2,31 @@
 <html lang="de">
 <head>
     <meta charset="UTF-8">
-    <title>Simple Chat</title>
+    <title>Chat - Start</title>
 </head>
 <body>
-    <h1>Simple Chat</h1>
+    <h1>Willkommen beim Chat</h1>
 
-    <!-- Hier erscheinen die Nachrichten -->
-    <ul id="nachrichten"></ul>
+    <!-- Option 1: Neuen Raum erstellen -->
+    <h2>Neuen Raum erstellen</h2>
+    <a href="/create"><button>Raum erstellen</button></a>
 
-    <!-- Eingabefeld + Senden-Button -->
-    <input id="eingabe" placeholder="Nachricht schreiben...">
-    <button onclick="senden()">Senden</button>
-
-    <!-- Socket.IO Bibliothek laden -->
-    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+    <!-- Option 2: Einem Raum beitreten -->
+    <h2>Einem Raum beitreten</h2>
+    <input id="code" placeholder="Raum-Code eingeben...">
+    <button onclick="beitreten()">Beitreten</button>
 
     <script>
-        // 1. Mit dem Server verbinden
-        const socket = io();
+        // ====== HIER schreibst DU die beitreten()-Funktion ======
+   function beitreten(){
+        const code = document.getElementById("code").value;
+        window.location.href = "/room/" + code;
+    }s
+        
+        // 1. Code aus dem Feld #code holen
+        // 2. zur Adresse "/room/" + code springen (window.location.href)
+        // ========================================================
 
-        // 2. Nachricht SENDEN (beim Klick auf den Button)
-        function senden() {
-            const feld = document.getElementById("eingabe");
-            socket.emit("nachricht", { text: feld.value });  // 📤 raus
-            feld.value = "";  // Feld leeren
-        }
-
-        // 3. Nachricht EMPFANGEN → in die Liste einfügen (ohne Reload!)
-        socket.on("nachricht", function(data) {
-            const li = document.createElement("li");
-            li.textContent = data.text;
-            document.getElementById("nachrichten").appendChild(li);  // 📥 rein
-        });
     </script>
 </body>
 </html>
